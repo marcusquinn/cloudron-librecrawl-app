@@ -21,8 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Update the pinned LibreCrawl revision from `f9d3305` to `1411b5e` (issue #71).
-  Upstream changes the JavaScript renderer, adds fixture tests and updates the
-  README sponsor section.
+  Upstream now routes JavaScript-rendered crawls through the configured proxy
+  instead of connecting directly, adds fixture tests and updates the README
+  sponsor section. Known upstream limitation: an IPv6 proxy address such as
+  `http://[::1]:8080` loses its brackets and the renderer cannot start; use a
+  hostname or IPv4 proxy address with JavaScript rendering.
 
 ## [0.1.10] - 2026-12-02
 
