@@ -1,3 +1,6 @@
+[0.1.11]
+* Update LibreCrawl to commit 1411b5e, which routes JavaScript-rendered crawls through the configured proxy instead of connecting directly (IPv6 proxy addresses are not supported there; use a hostname or IPv4), adds fixture tests and updates the README sponsor section.
+
 [0.1.10]
 * Update LibreCrawl to commit f9d3305, which only changes the upstream README sponsor tiers.
 
