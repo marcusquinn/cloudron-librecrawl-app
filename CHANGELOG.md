@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   endpoint fail the check instead of skipping it (issue #52). The package image
   is unchanged.
 
+## [0.1.11] - 2026-12-03
+
+### Changed
+
+- Update the pinned LibreCrawl revision from `f9d3305` to `1411b5e` (issue #71).
+  Upstream changes the JavaScript renderer, adds fixture tests and updates the
+  README sponsor section.
+
 ## [0.1.10] - 2026-12-02
 
 ### Changed
