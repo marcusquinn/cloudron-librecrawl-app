@@ -1,3 +1,6 @@
+[0.1.12]
+* Update LibreCrawl to commit e34d5e3, which adds optional WARC web-archive saving, fixes out-of-memory on large crawls and hours-long end-of-crawl link completion, resolves relative Sitemap lines in robots.txt, excludes scripts and page chrome from word counts, and stops guests reading other users' crawls.
+
 [0.1.11]
 * Update LibreCrawl to commit 1411b5e, which routes JavaScript-rendered crawls through the configured proxy instead of connecting directly (IPv6 proxy addresses are not supported there; use a hostname or IPv4), adds fixture tests and updates the README sponsor section.
 
