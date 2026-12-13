@@ -12,6 +12,7 @@ import os
 import sqlite3
 from contextlib import contextmanager
 from src import crawl_db
+from src.core.warc_archiver import warc_path_for_crawl
 
 raw = os.environ.get('CRAWL_RETENTION_DAYS', '90')
 if not raw.isascii() or not raw.isdecimal() or int(raw) > 36500:
@@ -33,8 +34,23 @@ def cascading_db():
 crawl_db_connection = crawl_db.get_db
 crawl_db.get_db = cascading_db
 with cascading_db() as conn:
-    expected = conn.execute("SELECT count(*) FROM crawls WHERE started_at < datetime('now', '-' || ? || ' days') AND status IN ('completed', 'failed', 'stopped')", (days,)).fetchone()[0]
+    expired = [r[0] for r in conn.execute("SELECT id FROM crawls WHERE started_at < datetime('now', '-' || ? || ' days') AND status IN ('completed', 'failed', 'stopped')", (days,)).fetchall()]
+expected = len(expired)
 deleted = crawl_db.cleanup_old_crawls(days)
+# Remove WARC archives of crawls whose rows are gone (upstream leaves them behind).
+if expired:
+    with cascading_db() as conn:
+        remaining = {r[0] for r in conn.execute('SELECT id FROM crawls').fetchall()}
+    removed = 0
+    for crawl_id in expired:
+        if crawl_id in remaining:
+            continue
+        try:
+            os.remove(warc_path_for_crawl(crawl_id))
+            removed += 1
+        except FileNotFoundError:
+            pass
+    print('Retention removed WARC archives:', removed)
 if expected and not deleted:
     raise SystemExit('Retention failed; upstream reported no deletions')
 print('Retention deleted crawls:', deleted)

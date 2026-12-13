@@ -16,6 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   endpoint fail the check instead of skipping it (issue #52). The package image
   is unchanged.
 
+## [0.1.12] - 2026-12-06
+
+### Changed
+
+- Update the pinned LibreCrawl revision from `1411b5e` to `e34d5e3` (issue #75).
+  Upstream adds optional WARC web-archive saving, fixes out-of-memory on large
+  crawls and hours-long end-of-crawl link completion, resolves relative
+  `Sitemap:` lines in robots.txt, excludes scripts and page chrome from word
+  counts, and closes guest access to other users' crawls.
+
 ## [0.1.11] - 2026-12-03
 
 ### Changed
