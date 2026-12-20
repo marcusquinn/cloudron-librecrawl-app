@@ -1,4 +1,4 @@
-FROM cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
+FROM cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-librecrawl-app"
 ARG LIBRECRAWL_COMMIT=e34d5e38a1bab1a41d92049f4a02c156c76335d1
@@ -8,7 +8,10 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/app/code/ms-playwright \
     HOME=/app/data \
     PATH=/app/code/bin:/app/code/venv/bin:$PATH
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# cloudron/base 6.0.2 ships a Redis apt source whose signing key is absent, which
+# fails apt-get update; LibreCrawl does not use it.
+RUN grep -rls 'packages.redis.io' /etc/apt/sources.list /etc/apt/sources.list.d | xargs -r rm -f \
+    && apt-get update && apt-get install -y --no-install-recommends \
     python3 python3-venv git ca-certificates tini \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app/code

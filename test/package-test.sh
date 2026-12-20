@@ -7,7 +7,7 @@ jq -e '.manifestVersion == 2 and .version == "0.1.12" and .upstreamVersion == "e
 # the prefix is repeated here, so a routine upstream bump changes this line by
 # version substitution alone, which the signed standing release policy verifies.
 grep -Exq 'ARG LIBRECRAWL_COMMIT=e34d5e3[0-9a-f]{33}' Dockerfile
-grep -Fq 'cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee' Dockerfile
+grep -Fq 'cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b' Dockerfile
 grep -Fq 'playwright install --with-deps chromium' Dockerfile
 grep -Fq 'ln -s /app/data /app/code/data' Dockerfile
 grep -Fq 'python main.py --disable-register --disable-guest' start.sh
