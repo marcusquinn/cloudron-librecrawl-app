@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Move to the digest-pinned Cloudron base image 6.0.2 (compatibility audit, issue #81).
+
 ### Added
 
 - `test/upgrade-test.sh`, a local Docker check that upgrades the previous
