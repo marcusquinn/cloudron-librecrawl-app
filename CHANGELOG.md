@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Move to the digest-pinned Cloudron base image 6.0.2 (compatibility audit, issue #81).
+- Move to the digest-pinned Cloudron base image 6.0.2 (compatibility audit, issue #81). The build removes the base's Redis apt source, whose signing key is missing, before `apt-get update`.
 
 ### Added
 

@@ -8,7 +8,10 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/app/code/ms-playwright \
     HOME=/app/data \
     PATH=/app/code/bin:/app/code/venv/bin:$PATH
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# cloudron/base 6.0.2 ships a Redis apt source whose signing key is absent, which
+# fails apt-get update; LibreCrawl does not use it.
+RUN grep -rls 'packages.redis.io' /etc/apt/sources.list /etc/apt/sources.list.d | xargs -r rm -f \
+    && apt-get update && apt-get install -y --no-install-recommends \
     python3 python3-venv git ca-certificates tini \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app/code
