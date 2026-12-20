@@ -1,7 +1,7 @@
 {
   "schema": "aidevops.repo-metrics.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-14T21:04:36Z",
+  "generated_at": "2026-12-20T08:02:58Z",
   "tool": {
     "name": "aidevops repo-metrics",
     "version": "1.0.0"
@@ -12,9 +12,9 @@
   },
   "summary": {
     "source_files": 35,
-    "code": 2553,
-    "comments": 97,
-    "blanks": 392,
+    "code": 2556,
+    "comments": 99,
+    "blanks": 394,
     "languages": 6,
     "dependencies": 0
   },
@@ -22,10 +22,10 @@
     {
       "name": "Markdown",
       "files": 19,
-      "code": 1055,
+      "code": 1057,
       "comments": 0,
-      "blanks": 326,
-      "percentage": 41.32,
+      "blanks": 328,
+      "percentage": 41.35,
       "color": "#083fa1"
     },
     {
@@ -34,7 +34,7 @@
       "code": 804,
       "comments": 0,
       "blanks": 0,
-      "percentage": 31.49,
+      "percentage": 31.46,
       "color": "#292929"
     },
     {
@@ -43,7 +43,7 @@
       "code": 522,
       "comments": 45,
       "blanks": 44,
-      "percentage": 20.45,
+      "percentage": 20.42,
       "color": "#89e051"
     },
     {
@@ -58,10 +58,10 @@
     {
       "name": "Dockerfile",
       "files": 1,
-      "code": 28,
-      "comments": 0,
+      "code": 29,
+      "comments": 2,
       "blanks": 2,
-      "percentage": 1.1,
+      "percentage": 1.13,
       "color": "#384d54"
     },
     {
