@@ -20,6 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   endpoint fail the check instead of skipping it (issue #52). The package image
   is unchanged.
 
+## [0.1.13] - 2026-12-31
+
+### Changed
+
+- Update the pinned LibreCrawl revision from `e34d5e3` to `20e08c2` (issue #88).
+  Upstream adds optional DataForSEO enrichment with wildcard URL selection,
+  per-user DataForSEO credentials and locale settings, and CSV/export columns
+  for stored enrichment data.
+
 ## [0.1.12] - 2026-12-06
 
 ### Changed

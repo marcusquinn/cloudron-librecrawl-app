@@ -1,7 +1,7 @@
 FROM cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979
 
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-librecrawl-app"
-ARG LIBRECRAWL_COMMIT=e34d5e38a1bab1a41d92049f4a02c156c76335d1
+ARG LIBRECRAWL_COMMIT=20e08c2696f6e3e63d4583760e2d178d19d98698
 ENV PLAYWRIGHT_BROWSERS_PATH=/app/code/ms-playwright \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

@@ -1,3 +1,6 @@
+[0.1.13]
+* Update LibreCrawl to commit 20e08c2, which adds optional DataForSEO enrichment with wildcard URL selection and CSV/export support.
+
 [0.1.12]
 * Update LibreCrawl to commit e34d5e3, which adds optional WARC web-archive saving, fixes out-of-memory on large crawls and hours-long end-of-crawl link completion, resolves relative Sitemap lines in robots.txt, excludes scripts and page chrome from word counts, and stops guests reading other users' crawls.
 
